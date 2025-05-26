@@ -1,11 +1,5 @@
-<div id="<%= dom_id post %>">
-  <p>
-    <strong>Title:</strong>
-    <%= post.title %>
-  </p>
+<%= content_tag :div, id: dom_id(post), class: dom_class(post) do %>
+  <h2><%= h(post.title) %></h2>
+  <%= simple_format(h(post.body)) %>
+<% end %>
 
-  <p>
-    <strong>Body:</strong>
-    <%= post.body %>
-  </p>
-</div>
